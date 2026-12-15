@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Madq Store</title>
+  <meta name="description" content="Ваши игры, ключи и заказы.">
+  <meta name="theme-color" content="#0D0F1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="account">
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="page-title"><div class="page-title__text">
+      <p class="caption muted">Главная / Личный кабинет</p>
+      <h1 class="h1">Личный кабинет</h1>
+    </div></div>
+    <div class="account">
+      <aside class="account__side" aria-label="Аккаунт">
+        <div class="account__user"><span class="avatar avatar--lg" id="acc-avatar"></span><div><h2 class="h3" id="acc-name"></h2><span class="caption muted" id="acc-email"></span></div></div>
+        <nav class="tabs" role="tablist" aria-label="Разделы кабинета">
+          <button class="tab" type="button" role="tab" data-tab="profile">Профиль</button>
+          <button class="tab" type="button" role="tab" data-tab="games">Мои игры</button>
+          <button class="tab" type="button" role="tab" data-tab="orders">Заказы</button>
+          <button class="tab" type="button" role="tab" data-tab="settings">Настройки</button>
+        </nav>
+        <button class="btn btn--secondary btn--m btn--block" type="button" data-logout>Выйти</button>
+      </aside>
+      <div class="account__main" id="acc-main" aria-live="polite"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

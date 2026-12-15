@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поддержка — Madq Store</title>
+  <meta name="description" content="Частые вопросы и форма обращения в поддержку Madq Store.">
+  <meta name="theme-color" content="#0D0F1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="support">
+  <div id="site-header"></div>
+  <main class="container">
+    <div id="support-body">
+      <div class="page-title"><div class="page-title__text">
+        <p class="caption muted">Главная / Поддержка</p>
+        <h1 class="h1">Поддержка</h1>
+        <p class="body-l muted">Отвечаем на вопросы 24/7. Ответ на обращение — в течение часа.</p>
+      </div></div>
+      <div class="support">
+        <section aria-labelledby="t-faq" id="faq">
+          <h2 class="h2" id="t-faq" style="margin-bottom:16px">Частые вопросы</h2>
+          <div class="faq">
+            <details open><summary>Как я получу ключ?</summary><p>Ключ придёт на почту сразу после оплаты и появится в личном кабинете.</p></details>
+            <details><summary>Какие способы оплаты доступны?</summary><p>Банковские карты, Kaspi, Apple Pay и Google Pay.</p></details>
+            <details><summary>Можно ли вернуть игру?</summary><p>Да, если ключ не активирован — в течение 14 дней после покупки.</p></details>
+            <details><summary>Ключ не подошёл, что делать?</summary><p>Напишите нам: проверим ключ и заменим его или вернём деньги.</p></details>
+            <details><summary>Как применить промокод?</summary><p>Введите код в корзине и нажмите «Применить». Попробуйте MADQ10.</p></details>
+            <details><summary>Для каких платформ ключи?</summary><p>Steam, Epic Games и GOG. Платформа указана в карточке игры.</p></details>
+          </div>
+        </section>
+        <form class="contact" id="contact" novalidate>
+          <h2 class="h2">Напишите нам</h2>
+          <div class="field"><label for="c-email">Электронная почта</label>
+            <div class="field__box"><input id="c-email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+            <p class="field__help">Ответ придёт на этот адрес</p></div>
+          <div class="field"><label for="c-topic">Тема</label>
+            <div class="field__box"><select id="c-topic" name="topic"><option>Вопрос по заказу</option><option>Оплата</option><option>Возврат</option><option>Ключ не подошёл</option><option>Другое</option></select></div>
+            <p class="field__help">Выберите, о чём ваш вопрос</p></div>
+          <div class="field"><label for="c-msg">Сообщение</label>
+            <div class="field__box field__box--area"><textarea id="c-msg" name="message" placeholder="Опишите проблему"></textarea></div>
+            <p class="field__help">Укажите название игры или номер заказа</p></div>
+          <button class="btn btn--primary btn--block" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="success" id="support-sent" hidden aria-live="polite">
+      <span class="success__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h1 class="h2">Обращение отправлено</h1>
+      <p class="muted">Мы ответим на вашу почту в течение часа. Сохраните номер обращения — он понадобится, если захотите уточнить детали.</p>
+      <div class="ticket">
+        <div><span>Номер обращения</span><b id="t-id"></b></div>
+        <div><span>Тема</span><b id="t-topic"></b></div>
+        <div><span>Статус</span><b class="ok">Принято в работу</b></div>
+        <div><span>Ответ</span><b>в течение часа</b></div>
+      </div>
+      <a class="btn btn--primary btn--block" href="support.html">Вернуться в поддержку</a>
+      <a class="btn btn--secondary btn--block" href="index.html">На главную</a>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

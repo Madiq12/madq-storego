@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог игр — Madq Store</title>
+  <meta name="description" content="Каталог компьютерных игр: фильтры по жанру, платформе и цене.">
+  <meta name="theme-color" content="#0D0F1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="catalog">
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="page-title">
+      <div class="page-title__text">
+        <p class="caption muted" id="crumb">Главная / Каталог</p>
+        <h1 class="h1" id="page-h1">Каталог игр</h1>
+        <p class="muted" id="count" aria-live="polite"></p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="field" style="min-width:220px;flex:1">
+          <div class="field__box" style="height:44px">
+            <svg class="icon muted" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Поиск игр" aria-label="Поиск игр" autocomplete="off">
+          </div>
+        </div>
+        <label class="select"><span class="sr-only">Сортировка</span>
+          <select id="sort">
+            <option value="popular">Сортировка: популярные</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="new">Новинки</option>
+            <option value="discount">Больше скидка</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="catalog__tools" style="margin-top:24px">
+      <button class="btn btn--secondary btn--m" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Фильтры</button>
+    </div>
+
+    <div class="catalog">
+      <aside class="filters" id="filters" aria-label="Фильтры">
+        <h2 class="h3">Фильтры</h2>
+        <div class="filters__group"><span class="caption">Жанр</span><div id="f-genres"></div></div>
+        <div class="filters__group"><span class="caption">Платформа</span><div id="f-platforms"></div></div>
+        <div class="filters__group"><span class="caption">Цена, ₸</span>
+          <div class="filters__price">
+            <div class="field__box"><input id="min" inputmode="numeric" placeholder="от 0" aria-label="Цена от"></div>
+            <div class="field__box"><input id="max" inputmode="numeric" placeholder="до 30 000" aria-label="Цена до"></div>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--m btn--block" type="button" id="apply">Применить</button>
+        <button class="btn btn--ghost btn--m btn--block" type="button" id="reset">Сбросить</button>
+      </aside>
+      <section aria-label="Список игр">
+        <div id="results"></div>
+        <nav class="pagination" id="pagination" aria-label="Страницы"></nav>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

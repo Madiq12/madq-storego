@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Madq Store</title>
+  <meta name="description" content="Создайте аккаунт Madq Store и храните ключи в одном месте.">
+  <meta name="theme-color" content="#0D0F1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="auth">
+      <div class="auth__promo" style="background:linear-gradient(135deg,#FF4D9A,#7B5CFF)">
+        <span class="overline" style="color:inherit">Madq Store</span>
+        <h2 class="h2">Создай аккаунт и играй дешевле</h2>
+        <ul><li>Бонус 5% на первую покупку</li><li>Корзина и история заказов в одном месте</li><li>Ключи на почту сразу после оплаты</li></ul>
+      </div>
+      <form class="auth__card" id="register-form" novalidate>
+        <h1 class="h2">Регистрация</h1>
+        <p class="muted">Создайте аккаунт, чтобы покупать игры и хранить ключи</p>
+        <div class="field"><label for="name">Имя пользователя</label>
+          <div class="field__box"><input id="name" name="name" placeholder="gamer_madq" autocomplete="username"></div>
+          <p class="field__help">От 3 до 20 символов</p></div>
+        <div class="field"><label for="email">Электронная почта</label>
+          <div class="field__box"><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+          <p class="field__help">На почту придут ключи и чеки</p></div>
+        <div class="field"><label for="password">Пароль</label>
+          <div class="field__box"><input id="password" name="password" type="password" placeholder="••••••••" autocomplete="new-password"></div>
+          <p class="field__help">Минимум 8 символов</p></div>
+        <div class="field"><label for="confirm">Повторите пароль</label>
+          <div class="field__box"><input id="confirm" name="confirm" type="password" placeholder="••••••••" autocomplete="new-password"></div>
+          <p class="field__help">Пароли должны совпадать</p></div>
+        <label class="check"><input type="checkbox" name="terms"><span class="check__box"></span><span>Я принимаю условия использования</span></label>
+        <button class="btn btn--primary btn--block" type="submit">Создать аккаунт</button>
+        <div class="divider"></div>
+        <button class="btn btn--secondary btn--block" type="button" disabled title="Скоро">Регистрация через Steam</button>
+        <a class="btn btn--ghost btn--m btn--block" href="login.html">Уже есть аккаунт? Войти</a>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

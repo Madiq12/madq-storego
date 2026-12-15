@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madq Store — магазин компьютерных игр</title>
+  <meta name="description" content="Ключи Steam, Epic и GOG с мгновенной доставкой и поддержкой 24/7.">
+  <meta name="theme-color" content="#0D0F1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <main>
+    <section class="hero">
+      <div class="container hero__in">
+        <div class="hero__text">
+          <span class="overline">Новинка недели · предзаказ открыт</span>
+          <h1 class="h1">Играй больше. Плати меньше.</h1>
+          <p class="body-l muted">Тысячи компьютерных игр с мгновенной доставкой ключа, честными ценами и поддержкой 24/7.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="catalog.html">Смотреть каталог</a>
+            <a class="btn btn--secondary" href="catalog.html?sort=discount">Топ скидок</a>
+          </div>
+          <div class="hero__stats">
+            <div><strong>5 000+</strong><span class="caption muted">игр в каталоге</span></div>
+            <div><strong>24/7</strong><span class="caption muted">поддержка</span></div>
+            <div><strong>1 мин</strong><span class="caption muted">доставка ключа</span></div>
+          </div>
+        </div>
+        <a class="featured" href="catalog.html" style="background:linear-gradient(to top,rgba(13,15,26,.9),rgba(13,15,26,.1) 55%),url('assets/games/arc-raiders.jpg') center/cover,linear-gradient(135deg,#C2622D,#2B1A12)" aria-label="ARC Raiders — смотреть в каталоге">
+          <span class="badge badge--new">ХИТ</span>
+          <span class="h2">ARC Raiders</span>
+          <p>Шутер · Экшен · от 19 990 ₸</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="t-popular">
+      <div class="section__head"><h2 class="h2" id="t-popular">Популярные игры</h2><a class="btn btn--ghost btn--m" href="catalog.html">Смотреть все</a></div>
+      <div class="cards" id="popular"></div>
+    </section>
+
+    <section class="section container" aria-labelledby="t-new">
+      <div class="section__head"><h2 class="h2" id="t-new">Новинки</h2><a class="btn btn--ghost btn--m" href="catalog.html?sort=new">Смотреть все</a></div>
+      <div class="cards" id="fresh"></div>
+    </section>
+
+    <section class="section container" aria-labelledby="t-genres">
+      <div class="section__head"><h2 class="h2" id="t-genres">Жанры</h2></div>
+      <div class="genres" id="genres"></div>
+    </section>
+
+    <section class="section container" aria-labelledby="t-news">
+      <div class="newsletter">
+        <div class="newsletter__text">
+          <span class="overline">Рассылка</span>
+          <h2 class="h2" id="t-news">Получай скидки первым</h2>
+          <p class="muted">Раз в неделю присылаем лучшие предложения и новинки каталога.</p>
+        </div>
+        <form id="newsletter-form" novalidate>
+          <div class="field">
+            <label for="nl-email">Электронная почта</label>
+            <div class="field__box"><input id="nl-email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+            <p class="field__help">Без спама. Отписаться можно в любой момент</p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Подписаться</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
