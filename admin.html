@@ -1,50 +1,5 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Управление каталогом — Madq Store</title>
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0D0F1A">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-</head>
-<body data-page="admin">
-  <div id="site-header"></div>
-  <main class="container">
-    <div class="page-title"><div class="page-title__text">
-      <p class="caption muted">Главная / Управление каталогом</p>
-      <h1 class="h1">Управление каталогом</h1>
-      <p class="muted">Добавление и удаление игр через REST API (POST / DELETE /api/games).</p>
-    </div></div>
-
-    <div class="support">
-      <section aria-labelledby="t-list">
-        <h2 class="h2" id="t-list" style="margin-bottom:16px">Игры в базе</h2>
-        <div class="admin-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Название</th><th>Платформа</th><th>Цена</th><th><span class="sr-only">Действия</span></th></tr></thead><tbody id="rows"></tbody></table></div>
-      </section>
-      <form class="contact" id="game-form" novalidate>
-        <h2 class="h2">Новая игра</h2>
-        <div class="field"><label for="g-token">Админ-токен</label><div class="field__box"><input id="g-token" name="token" type="password" autocomplete="off"></div><p class="field__help">Значение ADMIN_TOKEN из server/.env</p></div>
-        <div class="field"><label for="g-title">Название</label><div class="field__box"><input id="g-title" name="title" maxlength="80"></div><p class="field__help">Например: Hades II</p></div>
-        <div class="field"><label for="g-slug">Slug</label><div class="field__box"><input id="g-slug" name="slug" placeholder="hades-2"></div><p class="field__help">Латиница и дефисы; картинка assets/games/&lt;slug&gt;.jpg</p></div>
-        <div class="field"><label for="g-platform">Платформа</label><div class="field__box"><select id="g-platform" name="platform"></select></div><p class="field__help">Где активируется ключ</p></div>
-        <div class="field"><label for="g-genre">Жанр</label><div class="field__box"><select id="g-genre" name="genre"></select></div><p class="field__help">Основной жанр</p></div>
-        <div class="field"><label for="g-price">Цена, ₸</label><div class="field__box"><input id="g-price" name="price" inputmode="numeric"></div><p class="field__help">Целое число</p></div>
-        <button class="btn btn--primary btn--block" type="submit">Добавить игру</button>
-      </form>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/admin.js"></script>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MADQ StoreGo — Admin</title><style>body{background:#10121a;color:#eee;font:16px system-ui;margin:0;padding:32px}main{max-width:1100px;margin:auto}h1{color:#a99aff}section{background:#1c2030;padding:20px;border-radius:12px;margin:20px 0;overflow:auto}input,button{padding:12px;border-radius:8px;border:1px solid #555;font:inherit}input{background:#10121a;color:white}button{background:#7958df;color:white;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #414555}#status{color:#c6b8ff}</style></head><body><main><h1>MADQ StoreGo / Admin</h1><form id="login"><input id="token" type="password" placeholder="Ключ администратора" required autocomplete="off"><button>Загрузить данные</button> <button type="button" id="logout">Выйти</button></form><p id="status" role="status"></p><div id="data"></div></main><script>
+const data=document.getElementById('data'),status=document.getElementById('status'),token=document.getElementById('token');let active;
+function table(title,rows,fields){const section=document.createElement('section'),h=document.createElement('h2');h.textContent=title+' ('+rows.length+')';section.append(h);const t=document.createElement('table'),head=t.createTHead().insertRow();for(const [key,label] of fields){const th=document.createElement('th');th.textContent=label;head.append(th)}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const [key] of fields)tr.insertCell().textContent=row[key]??''}section.append(t);data.append(section)}
+document.getElementById('login').onsubmit=async e=>{e.preventDefault();active?.abort();const ctrl=new AbortController();active=ctrl;data.replaceChildren();status.textContent='Загрузка…';try{const r=await fetch('https://madq-storego.onrender.com/api/admin/overview',{headers:{'X-Admin-Token':token.value},cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(active!==ctrl)return;table('Пользователи',d.users,[['id','ID'],['name','Имя'],['email','Email'],['created_at','Дата (UTC)']]);table('Заказы',d.orders,[['public_id','Номер'],['name','Покупатель'],['total','Сумма, ₸'],['created_at','Дата (UTC)']]);table('Игры',d.games,[['id','ID'],['title','Название'],['platform','Платформа'],['price','Цена, ₸']]);status.textContent='Данные загружены';}catch(e){if(active===ctrl)status.textContent='Ошибка: '+e.message;}};document.getElementById('logout').onclick=()=>{active?.abort();active=null;token.value='';data.replaceChildren();status.textContent='Вы вышли';};
+</script></body></html>

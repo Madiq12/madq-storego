@@ -443,6 +443,19 @@ def create_app(db_path=None):
         r = conn.execute("SELECT * FROM tickets WHERE id = ?", (cur.lastrowid,)).fetchone()
         return jsonify(ticket_dict(r)), 201
 
+    @app.get("/api/admin/overview")
+    def admin_overview():
+        if not is_admin():
+            return err("Неверный ключ администратора", 401)
+        conn = db()
+        result = jsonify({
+            "users": [dict(r) for r in conn.execute("SELECT id, name, email, created_at FROM users ORDER BY id DESC")],
+            "orders": [dict(r) for r in conn.execute("SELECT o.id, o.public_id, u.name, o.total, o.created_at FROM orders o JOIN users u ON u.id = o.user_id ORDER BY o.id DESC")],
+            "games": [game_dict(r) for r in conn.execute(GAME_SQL + " ORDER BY g.id")]
+        })
+        result.headers["Cache-Control"] = "no-store"
+        return result
+
     return app
 
 
